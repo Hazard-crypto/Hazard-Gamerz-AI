@@ -225,7 +225,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                         val extract = json.optString("extract", "")
                         if (extract.isNotEmpty() && json.optString("type") != "disambiguation") {
                             val out = JSONObject()
-                            out.put("text", extract.split(Regex("(?<=[.!?])\s+")).take(3).joinToString(" "))
+                            out.put("text", extract.split(Regex("(?<=[.!?])\\s+")).take(3).joinToString(" "))
                             out.put("url", json.optJSONObject("content_urls")?.optJSONObject("mobile")?.optString("page", "") ?: "")
                             return out.toString()
                         }
